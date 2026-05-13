@@ -1,0 +1,19 @@
+<patchnote>
+- VORP-only framework support (vorp_core + vorp_inventory). ox_lib and ox_target are soft deps detected at runtime
+- Full NUI rewrite (Vue, sepia western look): inbox, compose, sent tracking, contacts, directory, classifieds, sealed letters, train announcements, packages, settings
+- Pricing tiers (express / standard / economy / free) with configurable multipliers, delays, and per-tier paper prices
+- Sealed letters: paper merchant via lo_jobscreator integration, stamp-locked tier, drop-off at office, automated pricing
+- Packages: attach inventory items to a telegram, pickup at office, configurable blacklist + retention
+- Public classifieds board with image whitelist, anti-spam cooldown, staff moderation
+- Train announcement board (conductor job + staff moderation, TTL, status/eta/info)
+- Self-contained logging: Discord Components V2 + queue, webhooks in config.discord (server-only). No lo_logs dependency
+- Player interaction: native RedM prompts by default, ox_target optional, lo_playertarget supported when present
+- Nearby-players menu for "ask for telegram number" + "read shared telegram" — F6 / /telegramplayer / exports.lo_telegram:OpenPlayerMenu()
+- UI bridge: auto-detects ox_lib then vorp_menu (menus, inputs, dialogs, notifications, progress bars)
+- Callbacks bridge: auto-detects ox_lib then vorp_core then built-in request/response fallback. Resource boots fine on VORP only
+- VIP gate on number change driven by config.numbers (config.numbers.vipRequired + vipStateKey)
+- Companies / job list: lo_jobscreator (live) > config.companies (manual) > SQL fallback
+- All player-facing strings via locales/*.json (FR + EN shipped). Easy to add more languages
+- Branding configurable via config.branding (serverName, companyName, officeLabel)
+- Version check + patch notes on boot via public GitHub repo (config.versionCheck)
+</patchnote>
